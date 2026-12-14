@@ -58,7 +58,7 @@ const WORKS = [
 
 // Bio: [text] or [text, work id] for a linked name.
 const BIO = [
- ['Zayne Miller is a Chicago-based director, cinematographer and editor. Worked with: '],
+ ['Zayne Miller is an Ohio born and Chicago-based director, cinematographer and editor. Worked with: '],
  ['Murrahj','wyw-wyn'],[', '],['Dawn Ali','gas-pedal'],[', '],['AROS','eric-solitude'],[', '],
  ['Latent Pictures','milks-gone-bad'],[', along with '],['personal experiments','lies-as-convincing'],
  [' shot on the Sony FX30.']
