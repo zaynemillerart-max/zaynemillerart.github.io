@@ -31,32 +31,58 @@ const WORKS_DEFAULT_IMG = '';
 
 // Works in the order they appear (also the previous/next order).
 // type:'commercial' puts a work in the commercial column; everything else is personal.
-// Years marked ~ are estimated from YouTube upload dates: check them.
+//
+// TO ADD A NEW WORK, copy this line into the list below (keep the comma at the end):
+//  {id:'short-name', type:'commercial', t:'Title', client:'Client Name', yr:'2026', video:'PASTE LINK HERE', img:'',
+//   desc:'One line about it.', credits:[['Director/Editor','Zayne Miller'],['DP','Name']]},
+// client: who it was for (shown under the title in the commercial column). Use client:'' for personal work.
+// video: a YouTube, Vimeo or Instagram (post or reel) link. It plays inside your site.
+// img:   '' uses YouTube's own thumbnail automatically. For Vimeo or Instagram, upload a still
+//        to the img folder (e.g. lulu.jpg) and put its name without .jpg here: img:'lulu'.
+//        With no still, Instagram and Vimeo works open straight to the player.
+// Years marked ~ are estimated from YouTube upload dates: check them. yr:'' hides the year.
+// Keep each column in A–Z order by title; the list order is also the previous/next order.
 const WORKS = [
- {id:'milks-gone-bad',  t:"Milk's Gone Bad in Monowi", client:'latent pictures', yr:'2026~', yt:'kkEzkcHAv8I', img:'milk',
-  desc:'Short film.', credits:[['director','Zayne Miller'],['production','Latent Pictures']]},
- {id:'wyw-wyn', type:'commercial',         t:'WYW WYN', client:'murrahj', artist:'Murrahj', yr:'2025~', yt:'QUlv2bngceA', img:'murrahj',
-  desc:'Official music video.', credits:[['artist','Murrahj'],['director / dp / editor','Zayne Miller']]},
- {id:'gas-pedal', type:'commercial',       t:'Gas Pedal', client:'dawn ali', artist:'Dawn Ali', yr:'2025~', yt:'67pEEow5yl0', img:'dawn',
-  desc:'Music video.', credits:[['artist','Dawn Ali'],['director / dp / editor','Zayne Miller']]},
- {id:'eric-solitude', type:'commercial',   t:'Eric Solitude', client:'aros', artist:'AROS', yr:'2025~', yt:'7COmE6hTv94', img:'aros',
-  desc:'Promo visualizer.', credits:[['artist','AROS'],['director / dp / editor','Zayne Miller']]},
- {id:'lies-as-convincing', t:'Lies as Convincing as Truths', client:'personal', yr:'2026~', yt:'TY9T0zx5lGk', img:'lies',
-  desc:'Experimental short.', credits:[['director / dp / editor','Zayne Miller']]},
- {id:'housefly',        t:'Housefly in a Pint Glass', client:'personal', yr:'2026', yt:'1LL1iZLi7K4', img:'housefly',
-  desc:'Experimental short.', credits:[['director / dp / editor','Zayne Miller']]},
- {id:'slivers-of-sun',  t:'Slivers of Sun', client:'personal', yr:'2025', yt:'spoY4qel9Kk', img:'slivers',
-  desc:'Experimental short, shot on the Sony FX30.', credits:[['director / dp / editor','Zayne Miller']]},
- {id:'is-there-a-heaven', t:'Is There a Heaven?', client:'personal', yr:'2025~', yt:'tiCJ4MedkeU', img:'heaven',
-  desc:'Short, shot on the Sony FX30.', credits:[['director / dp / editor','Zayne Miller']]},
- {id:'catch-the-wind',  t:'Trying to Catch the Wind', client:'personal', yr:'2025~', yt:'DkQiwaE05-4', img:'wind',
-  desc:'Creative short film, shot on the Sony FX30.', credits:[['director / dp / editor','Zayne Miller']]},
- {id:'the-end-is-built', t:'The End Is Built Into the Beginning', client:'personal', yr:'2024~', yt:'O2yTelxzrWU', img:'end',
-  desc:'Experimental short, shot on the Sony FX30.', credits:[['director / dp / editor','Zayne Miller']]},
- {id:'same-sky',        t:'Same Sky', client:'personal', yr:'2024~', yt:'0PsxSWzggD0', img:'samesky',
-  desc:'Creative short, shot on the Sony FX30.', credits:[['director / dp / editor','Zayne Miller']]},
- {id:'opportunity-knockin', t:'Opportunity Knockin', client:'personal', yr:'2024~', yt:'MUoNQg1KEXM', img:'opp',
-  desc:'Short, shot on the Sony FX30.', credits:[['director / dp / editor','Zayne Miller']]}
+ // ---------- personal (A–Z) ----------
+ {id:'ants-at-the-feet-of', t:'Ants at the Feet Of', client:'', yr:'2026~', video:'https://www.youtube.com/watch?v=cLoqg0f14OU', img:'ants',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'celluloid-swings', t:'Celluloid Swings', client:'', yr:'2026', video:'https://www.youtube.com/watch?v=9-F6rRUB6lM', img:'',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'lies-as-convincing', t:'Lies as Convincing as Truths', client:'', yr:'2026~', video:'https://www.youtube.com/watch?v=TY9T0zx5lGk', img:'lies',
+  desc:'Experimental short.', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'milks-gone-bad', t:'Milk\'s Gone Bad in Monowi', client:'', yr:'2026~', video:'https://www.youtube.com/watch?v=kkEzkcHAv8I', img:'milk',
+  desc:'Short film.', credits:[['Writer/Director/Editor','Zayne Miller'],['Starring','Jordan Williams as Bo Weltfremd'],['Starring','Wade Elkins as Mr. "Daddy" Greenwald'],['Starring','Sterling Hurst as Horacio'],['Executive Producer','Justin Daering'],['Executive Producer','Sarah Liebman'],['DP','Andre Young'],['DP','Becca Weston'],['1st AD/AC','Jeric Herstine'],['1st AD/AC','Alister White'],['Grip','Barrett Hatch'],['Audio Engineer','Sage Gibbs']]},
+ {id:'opportunity-knockin', t:'Opportunity Knockin', client:'', yr:'2024~', video:'https://www.youtube.com/watch?v=MUoNQg1KEXM', img:'opp',
+  desc:'Short, shot on the Sony FX30.', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'slivers-of-sun', t:'Slivers of Sun', client:'', yr:'2025', video:'https://www.youtube.com/watch?v=spoY4qel9Kk', img:'slivers',
+  desc:'Experimental short, shot on the Sony FX30.', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'square-shaped-soap-bubbles', t:'Square Shaped Soap Bubbles', client:'', yr:'2026~', video:'https://www.youtube.com/watch?v=nvfTLDSGF-E', img:'soap',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'sweet-string-music', t:'Sweet String Music', client:'', yr:'2025~', video:'https://www.youtube.com/watch?v=Kpw-myFAuNc', img:'',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'the-end-is-built', t:'The End is Built Into the Beginning', client:'', yr:'2024~', video:'https://www.youtube.com/watch?v=O2yTelxzrWU', img:'end',
+  desc:'Experimental short, shot on the Sony FX30.', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'catch-the-wind', t:'Trying to Catch the Wind', client:'', yr:'2025~', video:'https://www.youtube.com/watch?v=DkQiwaE05-4', img:'wind',
+  desc:'Creative short film, shot on the Sony FX30.', credits:[['Director/Editor','Zayne Miller']]},
+ // ---------- commercial (A–Z) ----------
+ {id:'agridulce', type:'commercial', t:'Agridulce', client:'Marcela Ossa', yr:'2026', video:'https://www.youtube.com/watch?v=phkS4KQr_DI', img:'',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'armor-ep', type:'commercial', t:'Armor EP', client:'Eric Solitude', yr:'2026', video:'https://www.youtube.com/watch?v=GTTHNmSrP7M', img:'',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'eric-solitude', type:'commercial', t:'AROS', client:'Eric Solitude', yr:'2025', video:'https://www.youtube.com/watch?v=7COmE6hTv94', img:'aros',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'kndrd-brand-reel', type:'commercial', t:'Brand Reel', client:'KNDRD', yr:'2026', video:'https://www.youtube.com/watch?v=_pE8wr3nWTw', img:'',
+  desc:'', credits:[['Editor','Zayne Miller']]},
+ {id:'carry-me-thru', type:'commercial', t:'Carry Me Thru Your Memories', client:'Eric Solitude', yr:'2026', video:'https://www.youtube.com/watch?v=oikmjlaLe9s', img:'',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'heroes-among-us', type:'commercial', t:'Heroes Among Us', client:'Chicago Fire Department Foundation', yr:'2026', video:'https://www.youtube.com/watch?v=0VFimlFOgMU', img:'',
+  desc:'', credits:[['Director/Editor','Zayne Miller']]},
+ {id:'make-your-map', type:'commercial', t:'Make Your Map', client:'True Chicago', yr:'2026', video:'https://www.youtube.com/watch?v=k8iBqfAEzjQ', img:'',
+  desc:'', credits:[['Director','Kory Powell'],['Creative Direction','Timmy Parker'],['DP/Editor','Zayne Miller'],['Producer','Danielle Fink']]},
+ {id:'mission-film', type:'commercial', t:'Mission Film', client:'Soaring Eagle Academy', yr:'2026', video:'https://www.youtube.com/watch?v=XkRUfvjeVwU', img:'',
+  desc:'', credits:[['Director','Zayne Miller'],['Director','Fred Brandstrader'],['Producer','Sam Brandstrader'],['Producer','Fred Brandstrader'],['1st AD','Josh Allen'],['Cam Op','Zayne Miller'],['Cam Op','Josh Allen'],['Cam Op','Fred Brandstrader'],['Post Pro Producer','Fred Brandstrader'],['Editor','Zayne Miller']]},
+ {id:'gem-of-beverages', type:'commercial', t:'The Gem of Beverages', client:'Ruby\'s Fine Hibiscus Tea', yr:'2026', video:'https://www.youtube.com/watch?v=SBLZN3QRzHk', img:'',
+  desc:'', credits:[['Director/Editor','Zayne Miller'],['DP/Producer','Fred Brandstrader']]}
 ];
 
 // Bio: [text], [text, work id] to link one of your film pages,
@@ -70,7 +96,7 @@ const BIO = [
 ];
 
 // Extra stills for the scrapbook only (your own).
-const SCRAPS = [['soap','square shaped soap bubbles'],['ants','ants at the feet of'],['jamaica',"we'll find our way"],
+const SCRAPS = [['jamaica',"we'll find our way"],
  ['curry','curry goat'],['bitter','bittersweet']];
 // Other artists' work that inspires you: ['img/file.jpg','artist name — work title']
 const INSPIRATION = [];
@@ -86,6 +112,20 @@ const byId=Object.fromEntries(WORKS.map((w,i)=>[w.id,i]));
 const yrText=y=>esc(y.replace('~',''));
 // YouTube can't play inside Claude's preview frame; there the play button links out instead.
 const canEmbed=!/claude|anthropic/i.test(location.hostname);
+// Reads a work's video link and works out how to play it on the page.
+const media=w=>{
+  const u=w.video||(w.yt?'https://www.youtube.com/watch?v='+w.yt:'');let m;
+  if((m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)))
+    return {kind:'youtube',watch:'https://www.youtube.com/watch?v='+m[1],embed:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0',thumb:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg'};
+  if((m=u.match(/vimeo\.com\/(?:.*\/)?(\d+)/)))
+    return {kind:'vimeo',watch:u,embed:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'};
+  if((m=u.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/)))
+    return {kind:'instagram',watch:u,embed:'https://www.instagram.com/'+m[1]+'/'+m[2]+'/embed/',tall:true};
+  return {kind:'link',watch:u};
+};
+// The still used for a work: its uploaded image, or YouTube's thumbnail.
+const still=w=>w.img?src(w.img):(media(w).thumb||'');
+document.head.insertAdjacentHTML('beforeend','<style>#zm .player.tall{aspect-ratio:auto;height:min(86vh,820px);width:min(100%,540px);justify-self:center;background:#fff}#zm .player.tall iframe{object-fit:initial}#zm .player.blank{background:#111}</style>');
 
 /* ---------- about + footer ---------- */
 $('#bio').innerHTML='<p>'+BIO.map(([s,id])=>!id?esc(s):/^https?:/.test(id)?`<a href="${esc(id)}" target="_blank" rel="noopener">${esc(s)}</a>`:`<a href="#w-${id}">${esc(s)}</a>`).join('')+'</p>';
@@ -94,39 +134,40 @@ $('#contact').innerHTML='<p>contact : '+links+'</p><p class="mono" style="color:
 $('#foot').innerHTML=links.replace(/<\/a><a/g,'</a> &nbsp; <a');
 
 /* ---------- selected works ---------- */
-const li=w=>`<li><a href="#w-${w.id}" data-img="${w.img}"><span class="t">${esc(w.t.toLowerCase())}</span>${w.client&&w.client!=='personal'?`<span class="c">${esc(w.client)}</span>`:''}</a></li>`;
+const li=w=>`<li><a href="#w-${w.id}" data-img="${esc(still(w))}"><span class="t">${esc(w.t.toLowerCase())}</span>${w.type==='commercial'&&w.client?`<span class="c">${esc(w.client.toLowerCase())}</span>`:''}</a></li>`;
 $('#listC').innerHTML=WORKS.filter(w=>w.type==='commercial').map(li).join('');
 $('#listP').innerHTML=WORKS.filter(w=>w.type!=='commercial').map(li).join('');
 $('#peekDefault').src=WORKS_DEFAULT_IMG||pf(5);
 const peek=$('#peekImg');
-const over=e=>{const a=e.target.closest('a');if(!a)return;peek.src=src(a.dataset.img);peek.classList.add('on')};
 const out=()=>peek.classList.remove('on');
+const over=e=>{const a=e.target.closest('a');if(!a)return;if(!a.dataset.img)return out();peek.src=a.dataset.img;peek.classList.add('on')};
 document.querySelectorAll('#zm .list').forEach(l=>{l.addEventListener('pointerover',over);l.addEventListener('pointerleave',out);l.addEventListener('focusin',over);l.addEventListener('focusout',out)});
 
 /* ---------- film page ---------- */
 function renderFilm(i){
   const w=WORKS[i],n=WORKS.length,p=WORKS[(i-1+n)%n],x=WORKS[(i+1)%n];
-  const yt='https://www.youtube.com/watch?v='+encodeURIComponent(w.yt);
-  const head=(w.artist?esc(w.artist)+' — ':'')+'"'+esc(w.t)+'"';
+  const md=media(w),yt=md.watch,pic=still(w);
+  const by=w.artist||(w.type==='commercial'?w.client:'');const head=(by?esc(by)+' — ':'')+'"'+esc(w.t)+'"';
   $('#film').innerHTML=`
    <a class="step prev mono" href="#w-${p.id}" aria-label="Previous: ${esc(p.t)}">previous</a>
-   <div class="player" id="player"><img src="${src(w.img)}" alt="Still from ${esc(w.t)}">
-     <a class="play" id="playBtn" href="${yt}" target="_blank" rel="noopener" aria-label="Play ${esc(w.t)}"><span></span></a></div>
+   <div class="player${md.tall&&!pic?' tall':''}${pic?'':' blank'}" id="player">${pic?`<img src="${esc(pic)}" alt="Still from ${esc(w.t)}">`:''}
+     <a class="play" id="playBtn" href="${esc(yt)}" target="_blank" rel="noopener" aria-label="Play ${esc(w.t)}"><span></span></a></div>
    <a class="step next mono" href="#w-${x.id}" aria-label="Next: ${esc(x.t)}">next</a>
    <div class="meta">
-     <h1>${head} <span class="yr">(${yrText(w.yr)})</span></h1>
-     <p class="mono">${esc(w.desc)}</p>
-     <p class="mono"><a href="${yt}" target="_blank" rel="noopener">watch on youtube</a></p>
+     <h1>${head}${w.yr?` <span class="yr">(${yrText(w.yr)})</span>`:''}</h1>
+     ${w.desc?`<p class="mono">${esc(w.desc)}</p>`:''}
+     <p class="mono"><a href="${esc(yt)}" target="_blank" rel="noopener">${md.kind==='link'?'watch':'view on '+md.kind}</a></p>
      <button class="credBtn mono" id="credBtn" type="button" aria-expanded="false" aria-controls="creds"><i>+</i>credits</button>
-     <div class="creds" id="creds"><div><dl class="mono">${w.credits.map(([r,nm])=>`<dt>${esc(r)}</dt><dd>${esc(nm)}</dd>`).join('')}</dl></div></div>
+     <div class="creds" id="creds"><div><dl class="mono">${w.credits.map(([r,nm],k)=>`<dt>${k&&w.credits[k-1][0]===r?'':esc(r)}</dt><dd>${esc(nm)}</dd>`).join('')}</dl></div></div>
    </div>`;
   $('#credBtn').onclick=e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$('#creds').classList.toggle('open',o)};
-  if(canEmbed)$('#playBtn').onclick=e=>{e.preventDefault();$('#player').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.yt)}?autoplay=1&rel=0" title="${esc(w.t)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`};
+  const play=()=>{const P=$('#player');if(md.tall)P.className='player tall';P.innerHTML=`<iframe src="${esc(md.embed)}" title="${esc(w.t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen scrolling="no"></iframe>`};
+  if(canEmbed&&md.embed){$('#playBtn').onclick=e=>{e.preventDefault();play()};if(!pic)play()}
   document.title=w.t+' — Zayne Miller';
 }
 
 /* ---------- scrapbook ---------- */
-const deck=[...WORKS.map(w=>[src(w.img),w.t.toLowerCase()+', z.m.']),...SCRAPS.map(([k,t])=>[src(k),t+', z.m.']),...[...Array(PORTFOLIO_COUNT)].map((_,n)=>[pf(n),'portfolio still '+String(n).padStart(2,'0')+', z.m.']),...INSPIRATION];
+const deck=[...WORKS.filter(w=>still(w)).map(w=>[still(w),w.t.toLowerCase()+', z.m.']),...SCRAPS.map(([k,t])=>[src(k),t+', z.m.']),...[...Array(PORTFOLIO_COUNT)].map((_,n)=>[pf(n),'portfolio still '+String(n).padStart(2,'0')+', z.m.']),...INSPIRATION];
 for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
 if(INSPIRATION.length)$('#inspoNote').hidden=true;
 $('#grid').innerHTML=deck.map(([s,c])=>`<figure><img src="${esc(s)}" alt="" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
@@ -193,7 +234,7 @@ if(seen){L.remove()}else{
   const vid=$('#introVid');vid.src=IMG_BASE+INTRO_VIDEO;vid.playbackRate=.75;
   vid.addEventListener('playing',()=>vid.classList.add('on'));vid.play().catch(()=>{});
   // preload every still, with real progress
-  const all=[...new Set(['hero',...WORKS.map(w=>w.img),...SCRAPS.map(s=>s[0])])].map(src).concat(INSPIRATION.map(x=>x[0]));
+  const all=[...new Set([src('hero'),...WORKS.map(still).filter(Boolean),...SCRAPS.map(s=>src(s[0]))])].concat(INSPIRATION.map(x=>x[0]));
   let done=0;const minShow=2600,start=performance.now();
   const tick=()=>{done++;$('#prog').textContent='loading '+Math.round(done/all.length*100)+'%';
     if(done===all.length)setTimeout(()=>{L.classList.add('ready');$('#prog').textContent='';$('#enter').focus({preventScroll:true})},Math.max(0,minShow-(performance.now()-start)))};
