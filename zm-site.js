@@ -87,12 +87,17 @@ const WORKS = [
 
 // Bio: [text], [text, work id] to link one of your film pages,
 // or [text, 'https://...'] to link another website (opens in a new tab).
+// Add 'italic' as a third item to italicize: ['Title','work-id','italic'] or ['plain text','','italic'].
 const BIO = [
- ['Zayne Miller is an Ohio born and Chicago-based director, cinematographer and editor. Worked commercially with: '],
+ ['Zayne Miller is an Ohio born and Chicago-based Filmmaker, Director, Cinematographer and Editor. Worked commercially with: '],
  ['Chicago Fire Department Foundation','https://www.youtube.com/watch?v=0VFimlFOgMU'],[', '],
  ['True Chicago','https://www.instagram.com/p/De2aQlUBoiK/'],[', '],
  ['KNDRD','https://www.instagram.com/p/Dgiahhsu6e3/'],[', '],
- ['Lululemon','https://www.instagram.com/p/DS5QA-1jugr/?hl=en'],['.']
+ ['Lululemon','https://www.instagram.com/p/DS5QA-1jugr/?hl=en'],
+ ['. Highlighted personal works include his Narrative Short Film '],
+ ["Milk's Gone Bad in Monowi",'milks-gone-bad','italic'],[', '],
+ ['Sweet String Music','sweet-string-music','italic'],[', and '],
+ ['Celluloid Swings','celluloid-swings','italic'],['.']
 ];
 
 // Extra stills for the scrapbook only (your own).
@@ -128,7 +133,7 @@ const still=w=>w.img?src(w.img):(media(w).thumb||'');
 document.head.insertAdjacentHTML('beforeend','<style>#zm .player.tall{aspect-ratio:auto;height:min(86vh,820px);width:min(100%,540px);justify-self:center;background:#fff}#zm .player.tall iframe{object-fit:initial}#zm .player.blank{background:#111}</style>');
 
 /* ---------- about + footer ---------- */
-$('#bio').innerHTML='<p>'+BIO.map(([s,id])=>!id?esc(s):/^https?:/.test(id)?`<a href="${esc(id)}" target="_blank" rel="noopener">${esc(s)}</a>`:`<a href="#w-${id}">${esc(s)}</a>`).join('')+'</p>';
+$('#bio').innerHTML='<p>'+BIO.map(([s,id,st])=>{const t=st==='italic'?`<em>${esc(s)}</em>`:esc(s);return !id?t:/^https?:/.test(id)?`<a href="${esc(id)}" target="_blank" rel="noopener">${t}</a>`:`<a href="#w-${id}">${t}</a>`}).join('')+'</p>';
 const links=`<a href="mailto:${esc(CONTACT.email)}" title="${esc(CONTACT.email)}">email</a><a href="${esc(CONTACT.instagram)}" target="_blank" rel="noopener">instagram</a><a href="${esc(CONTACT.youtube)}" target="_blank" rel="noopener">youtube</a>`;
 $('#contact').innerHTML='<p>contact : '+links+'</p><p class="mono" style="color:var(--mute);margin-top:-10px">'+esc(CONTACT.email)+'</p>';
 $('#foot').innerHTML=links.replace(/<\/a><a/g,'</a> &nbsp; <a');
