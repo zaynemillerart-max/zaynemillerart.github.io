@@ -250,4 +250,26 @@ if(seen){L.remove()}else{
 }
 // warm up the scrapbook stills in the background
 setTimeout(warm,seen?800:5000);
+
+/* ---------- custom cursor: a dot that glides after the mouse ----------
+   CURSOR_SIZE is the dot's width in pixels; CURSOR_HOVER is how many times bigger it
+   gets over links and buttons. Set CURSOR_ON to false to go back to the normal arrow. */
+const CURSOR_ON=true, CURSOR_SIZE=12, CURSOR_HOVER=3, CURSOR_EASE=0.2;
+if(CURSOR_ON&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.head.insertAdjacentHTML('beforeend',`<style>
+    #zm,#zm *{cursor:none!important}
+    #zm-cursor{position:fixed;left:0;top:0;width:${CURSOR_SIZE}px;height:${CURSOR_SIZE}px;margin:${-CURSOR_SIZE/2}px 0 0 ${-CURSOR_SIZE/2}px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .25s,width .25s,height .25s,margin .25s}
+    #zm-cursor.on{opacity:1}
+    #zm-cursor.big{width:${CURSOR_SIZE*CURSOR_HOVER}px;height:${CURSOR_SIZE*CURSOR_HOVER}px;margin:${-CURSOR_SIZE*CURSOR_HOVER/2}px 0 0 ${-CURSOR_SIZE*CURSOR_HOVER/2}px}
+  </style>`);
+  const dot=document.createElement('div');dot.id='zm-cursor';dot.setAttribute('aria-hidden','true');document.body.appendChild(dot);
+  let mx=-100,my=-100,x=-100,y=-100,first=true;
+  const snap=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(first){x=mx;y=my;first=false}dot.classList.add('on');
+    dot.classList.toggle('big',!!e.target.closest('#zm a, #zm button, #zm .flip, #zm #loader.ready'))},{passive:true});
+  // hide it when the mouse leaves the window or goes into a video player
+  document.addEventListener('mouseout',e=>{if(!e.relatedTarget||e.relatedTarget.tagName==='IFRAME')dot.classList.remove('on')});
+  const tick=()=>{x+=(mx-x)*(snap?1:CURSOR_EASE);y+=(my-y)*(snap?1:CURSOR_EASE);dot.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
 }
